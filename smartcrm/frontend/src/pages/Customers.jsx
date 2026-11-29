@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { PageIntro } from './Dashboard.jsx'
+import PageIntro from '../components/PageIntro.jsx'
 import { initials } from '../lib/format.js'
 
 const emptyForm = {
@@ -112,7 +112,7 @@ export default function Customers() {
         text="Manage customer records stored in SmartCRM."
       />
 
-      <div className="rounded-2xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/50">
         <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-slate-500">
@@ -125,12 +125,12 @@ export default function Customers() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search customers"
               aria-label="Search customers"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none ring-slate-300 placeholder:text-slate-400 focus:ring-2 sm:w-64"
+              className="form-input sm:w-64"
             />
             <button
               type="button"
               onClick={openAdd}
-              className="shrink-0 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800"
+              className="shrink-0 rounded-lg bg-indigo-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
             >
               Add customer
             </button>
@@ -183,7 +183,7 @@ export default function Customers() {
                         <button
                           type="button"
                           onClick={() => openEdit(customer)}
-                          className="rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                          className="rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
                         >
                           Edit
                         </button>

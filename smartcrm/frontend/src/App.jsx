@@ -41,7 +41,7 @@ function MissingPage({ navigate }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10">
       <h1 className="text-xl font-semibold text-slate-900">Page not found</h1>
-      <p className="mt-2 text-sm text-slate-500">That address is not part of the sample dashboard.</p>
+      <p className="mt-2 text-sm text-slate-500">That address is not part of SmartCRM.</p>
       <button
         type="button"
         onClick={() => navigate('/')}

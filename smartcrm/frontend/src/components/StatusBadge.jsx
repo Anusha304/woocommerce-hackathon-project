@@ -2,7 +2,7 @@ const tones = {
   Pending: 'bg-amber-50 text-amber-800 ring-amber-200',
   Processing: 'bg-sky-50 text-sky-800 ring-sky-200',
   Completed: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
-  'On hold': 'bg-slate-100 text-slate-700 ring-slate-200',
+  'On hold': 'bg-orange-50 text-orange-800 ring-orange-200',
   Logged: 'bg-slate-100 text-slate-700 ring-slate-200',
   Approved: 'bg-emerald-50 text-emerald-800 ring-emerald-200'
 }

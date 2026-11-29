@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
-import { PageIntro } from './Dashboard.jsx'
+import PageIntro from '../components/PageIntro.jsx'
 import { formatOrderMoney } from '../lib/format.js'
 
 const filters = [
@@ -12,7 +12,7 @@ const filters = [
 ]
 
 export default function Orders() {
-  const [status, setStatus] = useState('All')
+  const [status, setStatus] = useState('all')
   const [query, setQuery] = useState('')
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
@@ -54,7 +54,7 @@ export default function Orders() {
     const term = query.trim().toLowerCase()
     return orders.filter((order) => {
       const statusLabel = normalizeStatus(order.status)
-      if (status !== 'All' && status !== 'all' && statusLabel !== status) return false
+      if (status !== 'all' && statusLabel !== status) return false
       if (term && !`${order.number} ${order.customer} ${order.email || ''}`.toLowerCase().includes(term)) return false
 
       if (dateFrom) {
@@ -104,7 +104,7 @@ export default function Orders() {
         </div>
       ) : null}
 
-      <div className="rounded-2xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/50">
         <div className="space-y-3 border-b border-slate-200 px-5 py-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-slate-500">
@@ -126,7 +126,7 @@ export default function Orders() {
                 onClick={() => setStatus(value)}
                 className={`rounded-full px-3 py-1.5 text-sm font-medium ${
                   status === value
-                    ? 'bg-slate-900 text-white'
+                    ? 'bg-indigo-600 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >

@@ -16,31 +16,31 @@ export default function Layout({ path, onNavigate, children }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="flex min-h-screen">
         <div
           className={`fixed inset-0 z-30 bg-slate-900/40 lg:hidden ${open ? 'block' : 'hidden'}`}
           onClick={() => setOpen(false)}
         />
         <aside
-          className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200/80 bg-white shadow-xl shadow-slate-900/5 transition-transform lg:shadow-none lg:translate-x-0 ${
             open ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
           <a
             href="/"
             onClick={(event) => handleLink(event, '/', navigate)}
-            className="flex items-center gap-3 px-5 py-5"
+            className="flex items-center gap-3 border-b border-slate-100 px-5 py-5"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-sm font-semibold text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white shadow-md shadow-indigo-600/20">
               S
             </span>
             <span>
-              <span className="block text-sm font-semibold">SmartCRM</span>
-              <span className="block text-xs text-slate-500">WooCommerce CRM</span>
+              <span className="block text-sm font-bold tracking-tight text-slate-950">SmartCRM</span>
+              <span className="block text-xs font-medium text-slate-500">Customer workspace</span>
             </span>
           </a>
-          <nav className="flex-1 space-y-1 px-3" aria-label="Primary">
+          <nav className="flex-1 space-y-1.5 px-3 py-5" aria-label="Primary">
             {links.map((link) => {
               const active = path === link.to
               const Icon = link.icon
@@ -52,8 +52,8 @@ export default function Layout({ path, onNavigate, children }) {
                   onClick={(event) => handleLink(event, link.to, navigate)}
                   className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${
                     active
-                      ? 'bg-slate-900 text-white'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-100'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950'
                   }`}
                 >
                   <Icon />
@@ -62,16 +62,16 @@ export default function Layout({ path, onNavigate, children }) {
               )
             })}
           </nav>
-          <p className="border-t border-slate-200 px-5 py-4 text-xs text-slate-500">
-            Customer records stored in SQLite.
+          <p className="border-t border-slate-100 px-5 py-4 text-xs leading-5 text-slate-500">
+            Customer records and follow-ups stay in your local workspace.
           </p>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-          <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-lg lg:hidden">
             <button
               type="button"
-              className="rounded-lg border border-slate-200 p-2 text-slate-700"
+              className="rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-50"
               aria-label="Open navigation"
               onClick={() => setOpen(true)}
             >
@@ -79,7 +79,7 @@ export default function Layout({ path, onNavigate, children }) {
             </button>
             <span className="text-sm font-semibold">SmartCRM</span>
           </header>
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
             {children}
           </main>
         </div>
