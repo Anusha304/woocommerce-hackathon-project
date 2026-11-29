@@ -4,7 +4,8 @@ A lightweight customer workspace for WooCommerce stores. SmartCRM brings custome
 
 ## Live Demo
 
-**Website:** [SmartCRM Live Demo](https://smartcrm-frontend-9blvpt00m-anushanaik2904-gmailcoms-projects.vercel.app)
+**Website:** [SmartCRM Live Application](https://smartcrm-frontend-9blvpt00m-anushanaik2904-gmailcoms-projects.vercel.app)
+**Demo Video:** [SmartCRM Demo](https://drive.google.com/file/d/1UaEDOsSbXVlP3gjyXPjGlFxa31s2fIb7/view?usp=sharing)
 
 ## Features
 
