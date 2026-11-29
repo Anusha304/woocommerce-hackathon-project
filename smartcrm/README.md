@@ -20,29 +20,31 @@ Overview of customer activity, WooCommerce orders, and follow-ups.
 
 **Sidebar Open**
 
-![SmartCRM Dashboard - Sidebar Open](docs/screenshots/dashboard-2.png)
+![SmartCRM Dashboard - Sidebar Open](./docs/screenshots/dashboard-2.png)
 
 **Sidebar Closed**
 
-![SmartCRM Dashboard - Sidebar Closed](docs/screenshots/dashboard-1.png)
+![SmartCRM Dashboard - Sidebar Closed](./docs/screenshots/Dashboard-1.png)
 
 ### 2. Customer Management
 
 Add, view, edit, search, and manage customer records.
 
-![SmartCRM Customer Management](docs/screenshots/customers.png)
+![SmartCRM Customer Management](./docs/screenshots/customers.png)
 
 ### 3. Order Tracking
 
 View WooCommerce orders, apply filters, and explore order details.
 
-![SmartCRM Order Tracking](docs/screenshots/orders.png)
+![SmartCRM Order Tracking](./docs/screenshots/orders.png)
+
+![SmartCRM Order Details](./docs/screenshots/order-detail.png)
 
 ### 4. Communications
 
 Manage customer interactions, communication notes, and follow-up activities.
 
-![SmartCRM Communications](docs/screenshots/communications.png)
+![SmartCRM Communications](./docs/screenshots/communications.png)
 
 
 ## Tech stack
@@ -118,12 +120,11 @@ Edit `backend/.env` to configure the store. Leave the WooCommerce values blank t
 | Variable | Purpose |
 |---|---|
 | `PORT` | Backend port; defaults to `4000` |
-| `CLIENT_ORIGIN` | Exact frontend origin(s) allowed by CORS, comma-separated; defaults to `http://localhost:5173` |
+| `CLIENT_ORIGIN` | Frontend origin allowed by CORS; defaults to `http://localhost:5173` |
 | `SQLITE_PATH` | SQLite file path, relative to `backend/`; defaults to `./data/smartcrm.sqlite` |
 | `WC_STORE_URL` | WooCommerce store URL |
 | `WC_CONSUMER_KEY` | WooCommerce REST API consumer key |
 | `WC_CONSUMER_SECRET` | WooCommerce REST API consumer secret |
-| `VITE_API_URL` | Frontend API origin; leave blank locally to use the Vite `/api` proxy |
 
 Keep `backend/.env` private; it is ignored by Git. For LocalWP `.local` HTTPS development hosts, the certificate exception is limited to the WooCommerce request.
 
@@ -144,27 +145,6 @@ Other project-root commands:
 | `npm run build --prefix frontend` | Create the frontend production build |
 
 Check backend and database status at [http://localhost:4000/api/health](http://localhost:4000/api/health).
-
-## Deploy with Render and Vercel
-
-The root `render.yaml` configures the Express service from `smartcrm/backend` and mounts a persistent SQLite disk at `/var/data`. The configured Starter plan is required for a Render persistent disk; do not use an ephemeral filesystem for customer and communication data.
-
-1. Create the Render service from the repository Blueprint (`render.yaml`). Set `CLIENT_ORIGIN` to the exact Vercel production origin, such as `https://your-project.vercel.app`. Multiple allowed origins can be comma-separated.
-2. Deploy the backend and copy its public service origin, such as `https://your-service.onrender.com`.
-3. Create the Vercel project with **Root Directory** `smartcrm/frontend`. Set `VITE_API_URL` to the Render service origin (no trailing slash and no `/api` suffix), then deploy. Vercel builds with `npm run build` and serves `dist`; `vercel.json` supports direct navigation to frontend routes.
-4. If using Vercel Preview deployments, add their exact origins to Render's `CLIENT_ORIGIN` and redeploy/restart the backend.
-
-Deployment environment variables:
-
-| Platform | Variable | Required/configuration |
-|---|---|---|
-| Render | `PORT` | Supplied automatically by Render; the backend reads it. Do not set a fixed port. |
-| Render | `CLIENT_ORIGIN` | Required: exact Vercel origin(s), comma-separated. |
-| Render | `SQLITE_PATH` | Set by the Blueprint to `/var/data/smartcrm.sqlite`; keep the Render disk mounted at `/var/data`. |
-| Render | `NODE_VERSION` | Set by the Blueprint to `22.13.0`, required by the built-in `node:sqlite` module. |
-| Vercel | `VITE_API_URL` | Required: the Render backend origin, without `/api` or a trailing slash. |
-
-WooCommerce is optional. To use live orders, set `WC_STORE_URL`, `WC_CONSUMER_KEY`, and `WC_CONSUMER_SECRET` in the Render backend environment only. If they are absent, the labelled demo-order fallback remains available. Never put WooCommerce credentials in Vercel or `VITE_*` variables.
 
 ## API endpoints
 
