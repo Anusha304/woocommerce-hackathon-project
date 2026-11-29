@@ -14,9 +14,6 @@ A lightweight customer workspace for WooCommerce stores. SmartCRM brings custome
 
 ## Screenshots
 
-
-## Screenshots
-
 ### 1. Dashboard
 
 Overview of customer activity, WooCommerce orders, and follow-ups.
