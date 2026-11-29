@@ -2,7 +2,7 @@
 
 A lightweight customer workspace for WooCommerce stores. SmartCRM brings customer records, order tracking, and internal follow-up notes into one responsive dashboard.
 
-## 🚀 Live Demo
+## Live Demo
 
 **Website:** [SmartCRM Live Demo](https://smartcrm-frontend-9blvpt00m-anushanaik2904-gmailcoms-projects.vercel.app)
 
@@ -24,29 +24,33 @@ Overview of customer activity, WooCommerce orders, and follow-ups.
 
 **Sidebar Open**
 
-![SmartCRM Dashboard - Sidebar Open](./smartcrm/docs/screenshots/dashboard-2.png)
+![SmartCRM Dashboard - Sidebar Open](smartcrm/docs/screenshots/Dashboard-2.png)
 
 **Sidebar Closed**
 
-![SmartCRM Dashboard - Sidebar Closed](./smartcrm/docs/screenshots/dashboard-1.png)
+![SmartCRM Dashboard - Sidebar Closed](smartcrm/docs/screenshots/Dashboard-1.png)
 
 ### 2. Customer Management
 
 Add, view, edit, search, and manage customer records.
 
-![SmartCRM Customer Management](./smartcrm/docs/screenshots/customers.png)
+![SmartCRM Customer Management](smartcrm/docs/screenshots/Customers.png)
 
 ### 3. Order Tracking
 
 View WooCommerce orders, apply filters, and explore order details.
 
-![SmartCRM Order Tracking](./smartcrm/docs/screenshots/orders.png)
+![SmartCRM Order Tracking](smartcrm/docs/screenshots/Orders.png)
+
+**Order Details**
+
+![SmartCRM Order Details](smartcrm/docs/screenshots/order-detail.png)
 
 ### 4. Communications
 
 Manage customer interactions, communication notes, and follow-up activities.
 
-![SmartCRM Communications](./smartcrm/docs/screenshots/communications.png)
+![SmartCRM Communications](smartcrm/docs/screenshots/Communications.png)
 
 
 ## Tech stack
@@ -149,7 +153,7 @@ Other project-root commands:
 
 Check backend and database status at [http://localhost:4000/api/health](http://localhost:4000/api/health).
 
-## ☁️ Deployment
+## Deployment
 
 - **Frontend:** Deployed using Vercel.
 - **Backend:** Deployed using Render.
