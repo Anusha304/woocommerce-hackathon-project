@@ -93,7 +93,8 @@ export default function Communications() {
         title="Communications"
         text="Log customer conversations, add follow-up dates, and keep the team aligned. SmartCRM records activity only; it does not send messages."
         action={(
-          <button type="button" onClick={openCreate} disabled={customers.length === 0} className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" onClick={openCreate} disabled={customers.length === 0} className="btn-primary">
+            <PlusIcon />
             Log communication
           </button>
         )}
@@ -106,18 +107,18 @@ export default function Communications() {
       </section>
 
       {error ? (
-        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between">
+        <div role="alert" className="flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between">
           <span>{error}</span>
-          <button type="button" onClick={loadData} className="font-semibold underline">Try again</button>
+          <button type="button" onClick={loadData} className="rounded-lg px-2 py-1 font-semibold underline underline-offset-2 hover:bg-rose-100">Try again</button>
         </div>
       ) : null}
       {!loading && customers.length === 0 && !error ? (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white px-4 py-3 text-sm text-amber-800">
           Add a customer before logging a communication.
         </div>
       ) : null}
 
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/50">
+      <section className="surface-card">
         <div className="flex flex-col gap-4 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {statusFilters.map(([label, value]) => (
@@ -125,10 +126,10 @@ export default function Communications() {
                 key={value}
                 type="button"
                 onClick={() => setStatusFilter(value)}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                className={`filter-chip ${
                   statusFilter === value
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-300/30'
+                    : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
                 }`}
               >
                 {label}
@@ -164,7 +165,7 @@ export default function Communications() {
         ) : (
           <ul className="divide-y divide-slate-100">
             {visibleRecords.map((record) => (
-              <li key={record.id} className="px-5 py-5 transition hover:bg-slate-50/70">
+              <li key={record.id} className="px-5 py-5 transition-colors duration-200 hover:bg-indigo-50/30">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -182,7 +183,7 @@ export default function Communications() {
                   </div>
                   <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
                     <StatusBadge status={displayStatus(record.status)} />
-                    <button type="button" onClick={() => openEdit(record)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">
+                    <button type="button" onClick={() => openEdit(record)} className="btn-secondary px-3 py-1.5 text-xs">
                       Edit
                     </button>
                   </div>
@@ -212,28 +213,54 @@ export default function Communications() {
 
 function SummaryCard({ label, value, detail, tone = 'indigo' }) {
   const tones = {
-    indigo: 'bg-indigo-50 text-indigo-700',
-    amber: 'bg-amber-50 text-amber-700',
-    green: 'bg-emerald-50 text-emerald-700'
+    indigo: 'bg-indigo-100 text-indigo-700',
+    amber: 'bg-amber-100 text-amber-700',
+    green: 'bg-emerald-100 text-emerald-700'
   }
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/50">
-      <p className="text-sm font-medium text-slate-500">{label}</p>
+    <article className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm shadow-violet-100/50 transition duration-200 hover:shadow-md hover:shadow-violet-100/70">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-slate-500">{label}</p>
+        <span className={`flex h-8 w-8 items-center justify-center rounded-lg transition group-hover:scale-105 ${tones[tone]}`}>
+          <ActivityIcon name={tone} />
+        </span>
+      </div>
       <div className="mt-3 flex items-end justify-between gap-3">
-        <p className="text-3xl font-semibold tracking-tight text-slate-950">{value}</p>
-        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${tones[tone]}`}>{detail}</span>
+        <p className="text-[27px] font-bold tracking-tight text-slate-950">{value}</p>
+        <span className="rounded-full bg-slate-50 px-2 py-1 text-[10px] font-semibold text-slate-500">{detail}</span>
       </div>
     </article>
   )
 }
 
+function PlusIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M10 4v12M4 10h12" />
+    </svg>
+  )
+}
+
+function ActivityIcon({ name }) {
+  const paths = name === 'amber'
+    ? <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></>
+    : name === 'green'
+      ? <><circle cx="12" cy="12" r="8.5" /><path d="m8.5 12.2 2.3 2.3 4.8-5" /></>
+      : <><path d="M6 4.5h8l4 4V20H6z" /><path d="M14 4.5V9h4M9 13h6m-6 3h6" /></>
+  return (
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths}
+    </svg>
+  )
+}
+
 function TypeBadge({ type }) {
   const tones = {
-    Email: 'bg-sky-50 text-sky-700',
-    Phone: 'bg-violet-50 text-violet-700',
+    Email: 'bg-indigo-50 text-indigo-700',
+    Phone: 'bg-slate-100 text-slate-700',
     WhatsApp: 'bg-emerald-50 text-emerald-700'
   }
-  return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${tones[type] || 'bg-slate-100 text-slate-600'}`}>{type}</span>
+  return <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${tones[type] || 'bg-slate-100 text-slate-600'}`}>{type}</span>
 }
 
 function displayStatus(status) {

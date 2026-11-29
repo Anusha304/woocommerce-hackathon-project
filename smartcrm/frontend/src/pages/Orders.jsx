@@ -95,19 +95,19 @@ export default function Orders() {
       />
 
       {demo ? (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white px-4 py-3 text-sm text-amber-800 shadow-sm">
           <strong>Demo orders</strong> — {error || 'WooCommerce is not configured.'}
         </div>
       ) : error ? (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/50">
-        <div className="space-y-3 border-b border-slate-200 px-5 py-4">
+      <div className="surface-card">
+        <div className="space-y-4 border-b border-slate-100 px-5 py-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm font-medium text-slate-500">
               {loading ? 'Loading orders...' : `${visible.length} of ${orders.length} orders`}
             </p>
             <input
@@ -124,10 +124,10 @@ export default function Orders() {
                 key={value}
                 type="button"
                 onClick={() => setStatus(value)}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${
+                className={`filter-chip ${
                   status === value
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-300/30'
+                  : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
                 }`}
               >
                 {label}
@@ -159,7 +159,7 @@ export default function Orders() {
         ) : (
           <div className="max-w-full overflow-x-auto">
             <table className="w-full min-w-[700px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="border-b border-indigo-100/80 bg-indigo-50/45 text-[11px] uppercase tracking-[0.12em] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Order</th>
                   <th className="px-5 py-3 font-medium">Customer</th>
@@ -171,7 +171,7 @@ export default function Orders() {
               </thead>
               <tbody>
                 {visible.map((order) => (
-                  <tr key={order.id} className="border-b border-slate-100 last:border-b-0">
+                  <tr key={order.id} className="table-row">
                     <td className="px-5 py-3.5 font-medium text-slate-900">#{order.number}</td>
                     <td className="px-5 py-3.5 text-slate-700">{order.customer}</td>
                     <td className="px-5 py-3.5">
@@ -180,7 +180,7 @@ export default function Orders() {
                     <td className="px-5 py-3.5 text-slate-700">{formatOrderMoney(order.total, order.currency)}</td>
                     <td className="px-5 py-3.5 text-slate-500">{formatDate(order.date)}</td>
                     <td className="px-5 py-3.5 text-right">
-                      <button type="button" onClick={() => openDetails(order)} className="rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                      <button type="button" onClick={() => openDetails(order)} className="btn-secondary px-3 py-1.5 text-xs">
                         View
                       </button>
                     </td>
@@ -209,7 +209,7 @@ function OrderDetails({ order, loading, demo, onClose }) {
   const shipping = order.shipping || {}
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4 py-6" role="dialog" aria-modal="true">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-indigo-100 bg-white p-5 shadow-2xl shadow-indigo-950/15 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -218,14 +218,14 @@ function OrderDetails({ order, loading, demo, onClose }) {
             </div>
             <p className="mt-1 text-sm text-slate-500">{formatDate(order.date)}</p>
           </div>
-          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-700" aria-label="Close order details">×</button>
+          <button type="button" onClick={onClose} className="rounded-xl p-2 text-slate-400 hover:bg-indigo-50 hover:text-indigo-700" aria-label="Close order details">×</button>
         </div>
 
         {loading ? (
           <p className="mt-6 text-sm text-slate-500">Loading order details...</p>
         ) : (
           <div className="mt-5 space-y-5">
-            <div className="grid gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-3">
+            <div className="grid gap-4 rounded-2xl border border-indigo-100 bg-indigo-50/35 p-4 sm:grid-cols-3">
               <Detail label="Status"><StatusBadge status={displayStatus(order.status)} /></Detail>
               <Detail label="Customer">{order.customer}</Detail>
               <Detail label="Total">{formatOrderMoney(order.total, order.currency)}</Detail>
@@ -237,7 +237,7 @@ function OrderDetails({ order, loading, demo, onClose }) {
             {order.line_items?.length ? (
               <div>
                 <h3 className="text-sm font-medium text-slate-700">Items</h3>
-                <div className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200">
+                <div className="mt-2 divide-y divide-slate-100 rounded-2xl border border-slate-200">
                   {order.line_items.map((item) => (
                     <div key={item.id} className="flex items-start justify-between gap-4 px-4 py-3 text-sm">
                       <span className="text-slate-700">{item.name}<span className="block text-xs text-slate-400">Quantity: {item.quantity}</span></span>

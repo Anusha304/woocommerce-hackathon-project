@@ -39,13 +39,13 @@ export default function App() {
 
 function MissingPage({ navigate }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10">
+    <div className="rounded-2xl border border-slate-200 bg-white px-6 py-8 shadow-sm shadow-violet-100/60">
       <h1 className="text-xl font-semibold text-slate-900">Page not found</h1>
       <p className="mt-2 text-sm text-slate-500">That address is not part of SmartCRM.</p>
       <button
         type="button"
         onClick={() => navigate('/')}
-        className="mt-5 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white"
+        className="btn-primary mt-5"
       >
         Back to dashboard
       </button>
