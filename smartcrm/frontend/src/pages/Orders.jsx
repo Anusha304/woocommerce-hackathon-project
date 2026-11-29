@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
 import PageIntro from '../components/PageIntro.jsx'
+import { apiFetch } from '../lib/api.js'
 import { formatOrderMoney } from '../lib/format.js'
 
 const filters = [
@@ -31,7 +32,7 @@ export default function Orders() {
       setLoading(true)
       setError('')
       try {
-        const response = await fetch('/api/orders')
+        const response = await apiFetch('/api/orders')
         const body = await readResponse(response)
         if (!cancelled) {
           setOrders(body.orders || [])
@@ -76,7 +77,7 @@ export default function Orders() {
     setSelectedOrder(order)
     setError('')
     try {
-      const response = await fetch(`/api/orders/${order.id}`)
+      const response = await apiFetch(`/api/orders/${order.id}`)
       const body = await readResponse(response)
       setSelectedOrder(body.order)
       if (body.error) setError(body.error)

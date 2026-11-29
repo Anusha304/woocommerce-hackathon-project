@@ -32,3 +32,13 @@ npm run build --prefix frontend
 ```
 
 API health can be checked at http://localhost:4000/api/health. All frontend API requests use the Vite `/api` proxy.
+
+## Render and Vercel deployment
+
+The repository-root `render.yaml` defines the backend service from `smartcrm/backend`, uses Render's automatically assigned `PORT`, and mounts a persistent disk at `/var/data` for SQLite. Its Starter plan is necessary for persistent storage. The database creates its parent directory at startup.
+
+1. Create a Render Blueprint from the repository and set `CLIENT_ORIGIN` to your exact Vercel origin. For more than one allowed frontend origin, use a comma-separated list.
+2. Set the Vercel project Root Directory to `smartcrm/frontend`. Set `VITE_API_URL` to the deployed Render service origin (for example `https://your-service.onrender.com`), not including `/api` or a trailing slash. Redeploy after setting it.
+3. For live WooCommerce orders, configure `WC_STORE_URL`, `WC_CONSUMER_KEY`, and `WC_CONSUMER_SECRET` as Render backend environment variables. These are optional; without all three, SmartCRM continues to use labelled demo orders.
+
+Render's Blueprint sets `NODE_VERSION=22.13.0` and `SQLITE_PATH=/var/data/smartcrm.sqlite`. `CLIENT_ORIGIN` and Vercel's `VITE_API_URL` are the required values you provide. Render sets `PORT` automatically. Do not expose WooCommerce credentials to the frontend.

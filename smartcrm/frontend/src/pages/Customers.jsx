@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import PageIntro from '../components/PageIntro.jsx'
+import { apiFetch } from '../lib/api.js'
 import { initials } from '../lib/format.js'
 
 const emptyForm = {
@@ -25,7 +26,7 @@ export default function Customers() {
     setLoading(true)
     setError('')
     try {
-      const response = await fetch('/api/customers')
+      const response = await apiFetch('/api/customers')
       const body = await readResponse(response)
       setCustomers(body)
     } catch (err) {
@@ -77,7 +78,7 @@ export default function Customers() {
     try {
       const method = editing ? 'PUT' : 'POST'
       const url = editing ? `/api/customers/${editing.id}` : '/api/customers'
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form)
@@ -97,7 +98,7 @@ export default function Customers() {
 
     setError('')
     try {
-      const response = await fetch(`/api/customers/${customer.id}`, { method: 'DELETE' })
+      const response = await apiFetch(`/api/customers/${customer.id}`, { method: 'DELETE' })
       if (!response.ok) await readResponse(response)
       await loadCustomers()
     } catch (err) {
